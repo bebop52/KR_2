@@ -1,0 +1,126 @@
+﻿<Window x:Class="KR_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Анализатор сетевых подключений"
+        Height="720"
+        Width="1180"
+        MinHeight="680"
+        MinWidth="1060">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,10">
+            <Button Width="170"
+                    Height="30"
+                    Click="RefreshInterfaces_Click"
+                    Content="Обновить интерфейсы" />
+            <TextBlock Margin="12,0,0,0"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Foreground="Gray"
+                       Text="Выберите сетевой интерфейс слева и проверьте URL справа." />
+        </StackPanel>
+
+        <GroupBox Grid.Row="1"
+                  Grid.Column="0"
+                  Header="Сетевые интерфейсы"
+                  Margin="0,0,10,0">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*" />
+                    <RowDefinition Height="3*" />
+                </Grid.RowDefinitions>
+
+                <ListBox x:Name="InterfacesListBox"
+                         DisplayMemberPath="DisplayName"
+                         SelectionChanged="InterfacesListBox_SelectionChanged" />
+
+                <TextBox x:Name="InterfaceDetailsTextBox"
+                         Grid.Row="1"
+                         Margin="0,8,0,0"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         AcceptsReturn="True"
+                         FontFamily="Consolas"
+                         FontSize="13" />
+            </Grid>
+        </GroupBox>
+
+        <Grid Grid.Row="1"
+              Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="2*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <GroupBox Header="Проверка URL / URI">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="UrlTextBox"
+                             Height="30"
+                             VerticalContentAlignment="Center"
+                             KeyDown="UrlTextBox_KeyDown"
+                             ToolTip="Пример: https://example.com:8080/path?a=1#part" />
+                    <Button Grid.Column="1"
+                            Margin="10,0,0,0"
+                            Width="140"
+                            Height="30"
+                            Click="AnalyzeUrl_Click"
+                            Content="Анализировать" />
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="1"
+                      Header="Результаты анализа"
+                      Margin="0,10,0,10">
+                <TextBox x:Name="ResultsTextBox"
+                         Margin="8"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         AcceptsReturn="True"
+                         FontFamily="Consolas"
+                         FontSize="13" />
+            </GroupBox>
+
+            <GroupBox Grid.Row="2"
+                      Header="История проверенных URL">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ListBox x:Name="HistoryListBox"
+                             DisplayMemberPath="DisplayValue"
+                             MouseDoubleClick="HistoryListBox_MouseDoubleClick" />
+
+                    <Button Grid.Row="1"
+                            Margin="0,8,0,0"
+                            Width="170"
+                            Height="28"
+                            HorizontalAlignment="Left"
+                            Click="ClearHistory_Click"
+                            Content="Очистить историю" />
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
